@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h3 {
+            color: #64748b;
+        }
+
+        .card h2 {
+            color: #2563eb;
+            font-size: 32px;
+        }
+
+        .links {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Management Dashboard</h1>
+    <p>Welcome to the Student Management System</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Records</h3>
+            <h2>{{ total_attendance }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Marks Records</h3>
+            <h2>{{ total_marks }}</h2>
+        </div>
+
+    </div>
+
+    <div class="links">
+        <h2>Quick Links</h2>
+
+        <a href="/">Register Student</a>
+        <a href="/students/">View Students</a>
+        <a href="/attendance/">Mark Attendance</a>
+        <a href="/attendance/records/">Attendance Records</a>
+        <a href="/marks/add/">Add Marks</a>
+        <a href="/marks/records/">View Marks Report</a>
+    </div>
+
+</div>
+
+</body>
+</html>

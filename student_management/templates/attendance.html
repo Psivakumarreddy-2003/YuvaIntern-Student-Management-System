@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/">Register Student</a> |
+        <a href="/students/">View Students</a> |
+        <a href="/attendance/records/">Attendance Records</a> |
+        <a href="/marks/add/">Add Marks</a> |
+        <a href="/marks/records/">Marks Report</a>
+    </p>
+<div class="container">
+    <h2>Mark Student Attendance</h2>
+
+    <form method="POST">
+        {% if error %}
+        <p style="color: red; font-weight: bold;">
+            {{ error }}
+        </p>
+    {% endif %}
+        {% csrf_token %}
+
+        <label>Select Student</label>
+        <select name="student" required>
+            <option value="">Choose Student</option>
+            {% for student in students %}
+            <option value="{{ student.id }}">{{ student.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Attendance Date</label>
+        <input type="date" name="date" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            <option value="">Choose Status</option>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Save Attendance</button>
+    </form>
+
+    <p><a href="/students/">Back to Student List</a></p>
+</div>
+</body>
+</html>

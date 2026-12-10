@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <a href="/dashboard/">Dashboard</a> |
+        <a href="/">Register Student</a> |
+        <a href="/attendance/">Mark Attendance</a> |
+        <a href="/attendance/records/">Attendance Records</a> |
+        <a href="/marks/add/">Add Marks</a> |
+        <a href="/marks/records/">Marks Report</a>
+    </p>
+
+<div class="container">
+    <h2>Student Management System</h2>
+    <h3>All Student Records</h3>
+
+    <a class="button" href="/">Add New Student</a>
+
+<form method="GET" style="margin-bottom: 20px;">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name, email or course"
+        value="{{ query|default:'' }}"
+        style="padding: 10px; width: 280px;"
+    >
+
+    <button type="submit" style="padding: 10px;">
+        Search
+    </button>
+
+    <a href="/students/">Clear Search</a>
+</form>
+
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Course</th>
+            <th>Date of Birth</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.phone }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.date_of_birth }}</td>
+            <td>
+                <a href="{% url 'edit_student' student.id %}">Edit</a>
+
+                <a href="{% url 'delete_student' student.id %}"
+                   style="color: red; margin-left: 10px;">
+                   Delete
+               </a>            
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No students registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
