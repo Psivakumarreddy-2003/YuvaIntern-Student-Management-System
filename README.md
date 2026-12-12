@@ -34,7 +34,7 @@ A web-based Student Management System developed using Python and Django for Yuva
 5. Start the server:
    python manage.py runserver
 
-6. Open http://127.0.0.1:8000/
+6. Open https://yuva-student-management.onrender.com/?utm_source=chatgpt.com
 
 ## Author
 Psivakumarreddy-2003
